@@ -1,5 +1,7 @@
 package br.techcorp.funcionario;
 
+import java.text.DecimalFormat;
+
 public class Funcionario {
     private String matricula;
     private String nome;
@@ -41,6 +43,18 @@ public class Funcionario {
         this.nome = nome;
         this.cargo = cargo;
         this.salarioBase = salarioBase;
+        this.ativo = true;
+    }
+
+    public String exibirResumo() {
+        DecimalFormat df = new DecimalFormat("#,##0.00");
+        String aux = "";
+        aux += "Matrícula: " + matricula + "\n";
+        aux += "Nome: " + nome + "\n";
+        aux += "Cargo: " + cargo + "\n";
+        aux += "Salário Líquido: " + df.format(calcularSalarioLiquido()) + "\n";
+
+        return aux;
     }
 
     public void definirBonus(double percentual) {

@@ -2,6 +2,9 @@ package br.techcorp.departamento;
 
 import br.techcorp.funcionario.Funcionario;
 
+import java.net.JarURLConnection;
+import java.text.DecimalFormat;
+
 public class Departamento {
     private String codigo;
     private String nome;
@@ -31,9 +34,9 @@ public class Departamento {
         funcionarios[index++] = f;
     }
 
-    public void removerFuncionario(String matricula){
+    public void removerFuncionario(String matricula) {
         Funcionario aux = buscarFuncionario(matricula);
-        if (aux != null){
+        if (aux != null) {
             aux.desligar();
         }
     }
@@ -65,6 +68,16 @@ public class Departamento {
             }
         }
         return null;
+    }
+
+    public String exibirRelatorio() {
+        DecimalFormat df = new DecimalFormat("#,##0.00");
+        String aux = "";
+        aux += "Departamento: " + nome + "\n";
+        aux += "Total de funcionários ativos: " + getTotalFUncionariosAtivos() + "\n";
+        aux += "Total da Folha líquida: " + df.format(calcularFolhaTotalLiquida()) + "\n";
+
+        return aux;
     }
 
 }
